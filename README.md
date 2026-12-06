@@ -12,8 +12,7 @@ Este sitio ha sido migrado desde WordPress a GitHub Pages para:
 
 ## Características
 
-✅ **Multiidioma:** Castellano / Euskera con cambio instantáneo
-✅ **Métricas:** Google Analytics integrado
+✅ **Multiidioma:** Castellano y euskera con una URL propia para cada idioma
 ✅ **Responsive:** Funciona en móvil, tablet y desktop
 ✅ **Rápido:** Sitio estático optimizado
 ✅ **Gratis:** Hosting en GitHub Pages
@@ -53,12 +52,15 @@ git push -u origin main
    - Copia tu ID de medición (formato: G-XXXXXXXXXX)
 
 2. **Actualizar el sitio:**
-   - Abre `index.html`
-   - Reemplaza `G-XXXXXXXXXX` con tu ID real en estas líneas:
+   - Añade este bloque dentro de `<head>` en `index.html` y `eu/index.html`, con tu ID real:
    ```html
    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-   ...
-   gtag('config', 'G-XXXXXXXXXX');
+   <script>
+       window.dataLayer = window.dataLayer || [];
+       function gtag() { dataLayer.push(arguments); }
+       gtag('js', new Date());
+       gtag('config', 'G-XXXXXXXXXX');
+   </script>
    ```
 
 3. **Métricas disponibles:**
@@ -109,9 +111,10 @@ Valor: 185.199.111.153
 
 ```
 clubciclistabidebieta/
-├── index.html          # Página principal
+├── index.html          # Portada en castellano
+├── eu/index.html       # Portada en euskera
 ├── style.css           # Estilos
-├── lang.js             # Sistema multiidioma
+├── maillot.webp        # Imagen optimizada de portada
 ├── 404.html           # Página de error
 ├── CNAME              # Configuración de dominio
 ├── robots.txt         # Instrucciones para buscadores
@@ -121,17 +124,13 @@ clubciclistabidebieta/
 
 ## Sistema Multiidioma
 
-El sitio detecta y guarda la preferencia de idioma del usuario:
-- **ES:** Castellano (por defecto)
-- **EU:** Euskera
-
-La preferencia se guarda en localStorage y persiste entre visitas.
+Castellano en `/` y euskera en `/eu/`. El selector enlaza a cada portada. Ambas páginas declaran sus URL canónicas y sus alternativas mediante `hreflang`.
 
 ## Mantenimiento
 
 Para actualizar el contenido:
-1. Edita los archivos HTML/CSS localmente
-2. Para añadir traducciones, usa los atributos `data-es` y `data-eu`
+1. Actualiza el contenido en `index.html` y su traducción en `eu/index.html`.
+2. Al abrir una temporada, revisa el año y los enlaces del calendario y del concurso de kilómetros en ambas portadas. Comprueba que los enlaces se puedan abrir sin iniciar sesión.
 3. Haz commit y push a GitHub
 4. Los cambios se reflejarán automáticamente en minutos
 
@@ -139,14 +138,13 @@ Para actualizar el contenido:
 
 ✅ Página de inicio (bilingüe)
 ✅ Información de salidas (bilingüe)
-✅ Calendario 2026
+✅ Información de temporada 2027
 ✅ Reglamento interno completo (bilingüe)
 ✅ Concurso de kilómetros (bilingüe)
 ✅ Patrocinadores
 ✅ Ubicación de salida
 ✅ Diseño responsive
 ✅ Selector de idioma ES/EU
-✅ Google Analytics
 
 ## Ventajas sobre WordPress
 
@@ -155,7 +153,7 @@ Para actualizar el contenido:
 - **Seguridad:** Sin vulnerabilidades de plugins
 - **Mantenimiento:** Sin actualizaciones de WordPress/plugins
 - **Simplicidad:** Solo HTML/CSS/JS, fácil de editar
-- **Métricas:** Analytics integrado sin plugins
+- **Métricas:** Compatible con Google Analytics sin plugins
 
 ## Soporte
 
