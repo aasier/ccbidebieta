@@ -286,7 +286,7 @@ article p, .partners p, .reglamento-content p { margin-top: .7rem; color: var(--
 .partners, .contact .container, footer .container { justify-content: space-between; gap: 2rem; }
 .partners h2, .contact h2 { margin-bottom: 1rem; }
 .partners a { width: min(100%, clamp(260px, 25vw, 320px)); }
-.partners img { display: block; width: 100%; height: auto; }
+.partners img { display: block; width: 100%; height: auto; object-fit: contain; }
 .contact, footer { background: var(--secondary); color: white; }
 .contact .eyebrow { color: var(--lime); }
 .contact p { max-width: 60ch; color: #e1e9f2; }
