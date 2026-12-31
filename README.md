@@ -114,7 +114,11 @@ clubciclistabidebieta/
 ├── index.html          # Portada en castellano
 ├── eu/index.html       # Portada en euskera
 ├── style.css           # Estilos
-├── maillot.webp        # Imagen optimizada de portada
+├── menu.js             # Navegación móvil
+├── tiempo.js           # Previsión por horas de Open-Meteo para Urbi
+├── maillot.webp        # Maillot del club en la cabecera
+├── ciclismo-bizkaia.webp # Portada de escritorio
+├── ciclismo-movil.webp # Portada móvil
 ├── 404.html           # Página de error
 ├── CNAME              # Configuración de dominio
 ├── robots.txt         # Instrucciones para buscadores
