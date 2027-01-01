@@ -75,14 +75,17 @@
         section.querySelector('#ride-ascent').textContent = '+' + ride.ascent + ' m';
         const itinerary = section.querySelector('#itinerary');
         itinerary.replaceChildren();
-        const parts = ride.route.split('**');
-        const stop = section.querySelector('#ride-stop');
-        stop.textContent = parts.length === 3 ? ' · ' + parts[1] : '';
+        // Captured stops occupy the odd positions, in route order.
+        const parts = ride.route.split(/\*\*([^*]+)\*\*/);
+        const stops = [];
         for (const [index, part] of parts.entries()) {
-            const node = document.createElement(index % 2 ? 'strong' : 'span');
+            const isStop = index % 2 === 1;
+            if (isStop && part.trim()) stops.push(part.trim().toUpperCase());
+            const node = document.createElement(isStop ? 'strong' : 'span');
             node.textContent = part.replace(/\s*-\s*/g, ' – ');
             itinerary.append(node);
         }
+        section.querySelector('#ride-stop').textContent = stops.length ? ' · ' + stops.join(' · ') : '';
     }
 
     let lastFetch = 0;
