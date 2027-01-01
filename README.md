@@ -1,173 +1,28 @@
 # Club Ciclista Bidebieta
 
-Sitio web oficial del Club Ciclista Bidebieta - Basauri, Bizkaia
+Web de la grupeta de Basauri en [castellano](https://www.clubciclistabidebieta.com/) y [euskera](https://www.clubciclistabidebieta.com/eu/). GitHub Pages publica los archivos de la raíz de `main` en el dominio de `CNAME`.
 
-## Migración desde WordPress a GitHub Pages
+## Probar la web
 
-Este sitio ha sido migrado desde WordPress a GitHub Pages para:
-- Reducir costes de hosting
-- Simplificar el mantenimiento
-- Mejorar el rendimiento
-- Facilitar las actualizaciones
+Desde la raíz del repositorio, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1`. Revisa [la portada](http://127.0.0.1:8000/), [la versión en euskera](http://127.0.0.1:8000/eu/) y [la página de error](http://127.0.0.1:8000/404.html). Los recursos usan rutas desde la raíz.
 
-## Características
+## Mantener las dos versiones
 
-✅ **Multiidioma:** Castellano y euskera con una URL propia para cada idioma
-✅ **Responsive:** Funciona en móvil, tablet y desktop
-✅ **Rápido:** Sitio estático optimizado
-✅ **Gratis:** Hosting en GitHub Pages
-✅ **SEO Optimizado:** Meta tags, structured data, sitemap y robots.txt
+- Actualiza los textos en `index.html` y `eu/index.html`. Las dos versiones comparten `style.css`, `icons.svg` y `menu.js`.
+- Al cambiar de temporada, revisa el año en `salidas.js`, las dos portadas y `404.html`. Comprueba sin iniciar sesión los enlaces a las pestañas de rutas, marchas y kilometraje.
+- Si cambian las URL o la foto de portada, revisa `sitemap.xml`, los metadatos de las dos páginas y sus datos estructurados.
+- Conserva las licencias de Barlow y DM Sans junto a los archivos de las fuentes.
 
-## Configuración de GitHub Pages
+## Salidas y tiempo
 
-### 1. Crear repositorio en GitHub
-- Ve a https://github.com/new
-- Nombre del repositorio: `clubciclistabidebieta.github.io` (o cualquier nombre)
-- Marca como público
-- Crea el repositorio
+`salidas.js` toma el enlace de `#salidas` y consulta cada 15 minutos las columnas A a F de la pestaña de los domingos. Las columnas contienen el número, la fecha (`7-feb`), la hora (`9:00`), los kilómetros, el desnivel en metros y el recorrido. Los dobles asteriscos marcan el avituallamiento. Para una segunda salida el mismo día se pueden dejar vacías las dos primeras celdas.
 
-### 2. Subir archivos
-```bash
-cd clubciclistabidebieta
-git init
-git add .
-git commit -m "Migración inicial desde WordPress"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/clubciclistabidebieta.github.io.git
-git push -u origin main
-```
+La próxima salida se selecciona cada minuto según la hora de Basauri. Las rutas de los sábados sin fecha se consultan aparte. Si falla la consulta, queda disponible el enlace a la hoja. `tiempo.js` muestra el tiempo actual en Urbi y la previsión de lluvia por horas de Open-Meteo.
 
-### 3. Activar GitHub Pages
-- Ve a Settings > Pages en tu repositorio
-- En "Source" selecciona "Deploy from a branch"
-- En "Branch" selecciona "main" y carpeta "/ (root)"
-- Guarda los cambios
+## Fotos e iconos
 
-### 4. Configurar Google Analytics
+La portada adapta una foto de archivo con el maillot de 2027. El original se conserva en el historial de Git en `0b85129:bidebieta.jpg`. Las dos versiones WebP se usan en la web y `bidebieta.jpg` se usa al compartir el enlace.
 
-1. **Crear cuenta en Google Analytics:**
-   - Ve a https://analytics.google.com
-   - Crea una cuenta y propiedad
-   - Selecciona "Web" como plataforma
-   - Copia tu ID de medición (formato: G-XXXXXXXXXX)
+Los originales del maillot y del logotipo de Basauri se guardan en `_originales/`. La web muestra `maillot.webp` y `basauri.png`.
 
-2. **Actualizar el sitio:**
-   - Añade este bloque dentro de `<head>` en `index.html` y `eu/index.html`, con tu ID real:
-   ```html
-   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-   <script>
-       window.dataLayer = window.dataLayer || [];
-       function gtag() { dataLayer.push(arguments); }
-       gtag('js', new Date());
-       gtag('config', 'G-XXXXXXXXXX');
-   </script>
-   ```
-
-3. **Métricas disponibles:**
-   - Visitas totales y únicas
-   - Páginas más visitadas
-   - Tiempo en el sitio
-   - Ubicación geográfica de visitantes
-   - Dispositivos utilizados (móvil/desktop)
-   - Idioma preferido de usuarios
-
-### 5. Configurar dominio personalizado
-
-#### En GitHub:
-- Ve a Settings > Pages
-- En "Custom domain" escribe: `www.clubciclistabidebieta.com`
-- Marca "Enforce HTTPS" (después de configurar DNS)
-
-#### En tu proveedor de dominio:
-Añade estos registros DNS:
-
-**Para www.clubciclistabidebieta.com:**
-```
-Tipo: CNAME
-Nombre: www
-Valor: TU_USUARIO.github.io
-```
-
-**Para clubciclistabidebieta.com (apex):**
-```
-Tipo: A
-Nombre: @
-Valor: 185.199.108.153
-
-Tipo: A
-Nombre: @
-Valor: 185.199.109.153
-
-Tipo: A
-Nombre: @
-Valor: 185.199.110.153
-
-Tipo: A
-Nombre: @
-Valor: 185.199.111.153
-```
-
-## Estructura del sitio
-
-```
-clubciclistabidebieta/
-├── index.html          # Portada en castellano
-├── eu/index.html       # Portada en euskera
-├── style.css           # Estilos
-├── menu.js             # Navegación móvil
-├── salidas.js          # Próxima salida con fecha en Google Sheets
-├── tiempo.js           # Previsión por horas de Open-Meteo para Urbi
-├── maillot.webp        # Equipación de la temporada
-├── bidebieta.jpg       # Foto del archivo del club para compartir
-├── ciclismo-bizkaia.webp # Portada de escritorio
-├── ciclismo-movil.webp # Portada móvil
-├── 404.html           # Página de error
-├── CNAME              # Configuración de dominio
-├── robots.txt         # Instrucciones para buscadores
-├── sitemap.xml        # Mapa del sitio para SEO
-└── README.md          # Este archivo
-```
-
-## Sistema Multiidioma
-
-Castellano en `/` y euskera en `/eu/`. El selector enlaza a cada portada. Ambas páginas declaran sus URL canónicas y sus alternativas mediante `hreflang`.
-
-## Mantenimiento
-
-Para actualizar el contenido:
-1. Actualiza el contenido en `index.html` y su traducción en `eu/index.html`.
-2. Al abrir una temporada, revisa el año en `salidas.js` y los enlaces del calendario y del concurso de kilómetros en ambas portadas. Comprueba que los enlaces se puedan abrir sin iniciar sesión.
-3. Haz commit y push a GitHub
-4. Los cambios se reflejarán automáticamente en minutos
-
-## Próxima salida
-
-`salidas.js` toma el enlace de `#salidas` y consulta solo las columnas A a F de la pestaña de los domingos cada 15 minutos. Usa el número, fecha (7-feb), hora (9:00), kilómetros, desnivel en metros y recorrido. Los dobles asteriscos marcan el avituallamiento. Para una segunda salida el mismo día se pueden dejar vacías las dos primeras celdas.
-
-La selección se revisa cada minuto en hora de Basauri. Las rutas de los sábados sin fecha se consultan aparte. Si falla la consulta, queda disponible el enlace a la hoja.
-
-## Contenido migrado
-
-✅ Página de inicio (bilingüe)
-✅ Información de salidas (bilingüe)
-✅ Información de temporada 2027
-✅ Reglamento interno completo (bilingüe)
-✅ Concurso de kilómetros (bilingüe)
-✅ Patrocinadores
-✅ Ubicación de salida
-✅ Diseño responsive
-✅ Selector de idioma ES/EU
-
-## Ventajas sobre WordPress
-
-- **Coste:** Gratis (vs hosting WordPress)
-- **Velocidad:** Sitio estático ultra-rápido
-- **Seguridad:** Sin vulnerabilidades de plugins
-- **Mantenimiento:** Sin actualizaciones de WordPress/plugins
-- **Simplicidad:** Solo HTML/CSS/JS, fácil de editar
-- **Métricas:** Compatible con Google Analytics sin plugins
-
-## Soporte
-
-Para dudas sobre el sitio, contacta con la junta directiva del club.
-
+En macOS, ejecuta `swift _originales/iconos.swift` desde la raíz para generar los iconos de Android y Apple a partir del maillot y los PNG pequeños y el ICO a partir de `favicon.svg`. Al cambiar los iconos, actualiza su versión en las tres páginas HTML y en `site.webmanifest`.
