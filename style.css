@@ -129,7 +129,6 @@ nav ul a:hover, nav ul a:focus-visible { color: var(--blue); }
     object-position: 50% 40%;
 }
 figcaption { font-size: .82rem; color: var(--muted); margin-top: .55rem; }
-.hero figcaption { text-align: right; }
 .eyebrow {
     display: flex;
     align-items: center;
@@ -352,7 +351,6 @@ details[open] summary .icon { transform: rotate(180deg); }
     .hero, .season, .story, .columns { grid-template-columns: 1fr; }
     .hero { gap: 1.65rem; padding-block: 1.8rem 1.25rem; }
     .hero img { aspect-ratio: 1.25; }
-    .hero figcaption { font-size: .75rem; margin-top: .3rem; }
     h1 { font-size: clamp(2.95rem, 13.5vw, 4.65rem); margin-block: .6rem 1rem; }
     :lang(eu) h1 { font-size: clamp(1.55rem, 7.8vw, 2.7rem); }
     .eyebrow { font-size: .86rem; }
