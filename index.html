@@ -18,11 +18,11 @@
     <meta property="og:description" content="Consulta el calendario 2027 del Club Ciclista Bidebieta. Salidas de carretera desde Urbi, Basauri, los sábados, domingos y festivos. Rutas, horarios y kilometraje.">
     <meta property="og:locale" content="es_ES">
     <meta property="og:locale:alternate" content="eu_ES">
-    <meta property="og:image" content="https://www.clubciclistabidebieta.com/bidebieta.jpg?v=2027">
+    <meta property="og:image" content="https://www.clubciclistabidebieta.com/bidebieta.jpg?v=album">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1140">
-    <meta property="og:image:height" content="600">
-    <meta property="og:image:alt" content="Ciclistas con el maillot del Bidebieta en una carretera de montaña">
+    <meta property="og:image:width" content="768">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:alt" content="Tres ciclistas del Bidebieta junto a la escultura de un oso en la montaña">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="/favicon.ico?v=2027">
@@ -31,9 +31,10 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png?v=2027">
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png?v=2027">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2027">
-    <link rel="preload" href="/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=2">
+    <link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=3">
     <script defer src="/menu.js"></script>
+    <script defer src="/salidas.js"></script>
     <script defer src="/tiempo.js"></script>
 
     <script type="application/ld+json">
@@ -50,7 +51,7 @@
                 ],
                 "url": "https://www.clubciclistabidebieta.com/",
                 "logo": "https://www.clubciclistabidebieta.com/apple-touch-icon.png?v=2027",
-                "image": "https://www.clubciclistabidebieta.com/bidebieta.jpg?v=2027",
+                "image": "https://www.clubciclistabidebieta.com/bidebieta.jpg?v=album",
                 "sport": "Cycling",
                 "description": "Club de ciclismo de carretera y cicloturismo de Basauri, Bizkaia.",
                 "areaServed": { "@type": "AdministrativeArea", "name": "Bizkaia" },
@@ -87,7 +88,7 @@
             },
             {
                 "@type": "WebPage",
-                "image": "https://www.clubciclistabidebieta.com/bidebieta.jpg?v=2027",
+                "image": "https://www.clubciclistabidebieta.com/bidebieta.jpg?v=album",
                 "mainEntity": { "@id": "https://www.clubciclistabidebieta.com/#club" },
                 "@id": "https://www.clubciclistabidebieta.com/#webpage",
                 "url": "https://www.clubciclistabidebieta.com/",
@@ -117,11 +118,10 @@
                 Menú <svg class="icon" aria-hidden="true"><use href="/icons.svg#down"></use></svg>
             </button>
             <ul id="sections">
-                <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#salidas">Salidas</a></li>
                 <li><a href="#tiempo">El tiempo</a></li>
+                <li><a href="#club">El club</a></li>
                 <li><a href="#reglamento">Reglamento</a></li>
-                <li><a href="#patrocinadores">Patrocinador</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
             <div class="languages" role="group" aria-label="Idioma">
@@ -131,19 +131,40 @@
         </nav>
     </header>
     <main id="contenido">
-        <section class="hero">
-            <picture>
-                <source media="(max-width: 700px)" srcset="/ciclismo-movil.webp?v=2027">
-                <img src="/ciclismo-bizkaia.webp?v=2027" width="1942" height="809" fetchpriority="high" alt="Ciclistas con el maillot del Bidebieta en una carretera de montaña">
-            </picture>
-            <div class="container">
-                <p class="eyebrow">Basauri · Bizkaia</p>
+        <section class="hero container">
+            <div>
+                <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="/icons.svg#pin"></use></svg> Basauri, Bizkaia</p>
                 <h1>Club Ciclista <span>Bidebieta</span></h1>
-                <p class="intro">Salidas en grupo desde Urbi todos los sábados, domingos y festivos.</p>
+                <p class="intro">Los sábados, domingos y festivos quedamos en el aparcamiento de Urbi, junto al paso a nivel. De ahí salimos en bici por Bizkaia.</p>
                 <div class="actions">
                     <a class="btn" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/icons.svg#calendar"></use></svg> Calendario 2027</a>
-                    <a class="btn secondary" href="#salidas"><svg class="icon" aria-hidden="true"><use href="/icons.svg#pin"></use></svg> Punto de salida</a>
+                    <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=43.237895%2C-2.876323" target="_blank" rel="noopener">Cómo llegar a Urbi <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
                 </div>
+            </div>
+            <figure>
+                <img src="/ciclismo-bizkaia.webp?v=album" srcset="/ciclismo-movil.webp?v=album 576w, /ciclismo-bizkaia.webp?v=album 768w" sizes="(max-width: 760px) 100vw, 48vw" width="768" height="1024" fetchpriority="high" alt="Tres ciclistas del Bidebieta junto a la escultura de un oso en la montaña">
+                <figcaption>Del álbum del club</figcaption>
+            </figure>
+        </section>
+
+        <section class="next" id="salidas" aria-labelledby="next-title">
+            <div class="container">
+                <div class="next-row">
+                    <div>
+                        <h2 id="next-title">Próxima salida del calendario</h2>
+                        <p id="ride-date" role="status">Salidas de 2027</p>
+                    </div>
+                    <dl hidden>
+                        <div><dt>Salida</dt><dd id="ride-time"></dd></div>
+                        <div><dt>Distancia</dt><dd id="ride-km"></dd></div>
+                        <div><dt>Desnivel</dt><dd id="ride-ascent"></dd></div>
+                    </dl>
+                    <a class="text-link" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing#gid=1171925448" target="_blank" rel="noopener">Calendario <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
+                </div>
+                <details hidden>
+                    <summary><span>Ver recorrido<span id="ride-stop"></span></span> <svg class="icon" aria-hidden="true"><use href="/icons.svg#down"></use></svg></summary>
+                    <p id="itinerary"></p>
+                </details>
             </div>
         </section>
 
@@ -151,7 +172,7 @@
             <div class="container">
                 <div class="weather-row">
                     <div class="place">
-                        <h2 id="weather-title">El tiempo en Basauri</h2>
+                        <h2 id="weather-title">Ahora en Basauri</h2>
                         <p id="status" role="status">Previsión de Bizkaia</p>
                     </div>
                     <dl hidden>
@@ -178,99 +199,79 @@
             </div>
         </section>
 
-        <section class="section" id="salidas">
-            <div class="container">
+        <section class="section container season" id="calendario">
+            <div>
                 <p class="eyebrow">Temporada 2027</p>
-                <h2>Salidas desde Basauri</h2>
-                <div class="rides">
-                    <article>
-                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#pin"></use></svg>
-                        <h3>Aparcamiento de Urbi</h3>
-                        <p>Nos reunimos junto al paso a nivel de Urbi, en Basauri. Salimos en bici los sábados, domingos y festivos.</p>
-                        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=43.237895%2C-2.876323" target="_blank" rel="noopener">Ver en Google Maps <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
-                    </article>
-                    <article id="calendario">
-                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#ride"></use></svg>
-                        <h3>Sábados, domingos y festivos</h3>
-                        <p>De Basauri a Dima, Plentzia o Gorliz. Consulta la hora de salida, la distancia, el desnivel y los avituallamientos de cada ruta de carretera.</p>
-                        <a class="text-link" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing" target="_blank" rel="noopener">Ver calendario 2027 <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
-                    </article>
-                    <article>
-                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#mountain"></use></svg>
-                        <h3>Marchas y escapadas</h3>
-                        <p>Además de las rutas semanales, participamos en marchas cicloturistas y organizamos viajes en grupo con otros clubes.</p>
-                        <a class="text-link" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing#gid=986675471" target="_blank" rel="noopener">Consultar marchas <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
-                    </article>
-                </div>
+                <h2>Sábados, domingos y festivos</h2>
+                <p>Este año arrancamos en febrero con vuelta por Zeanuri y parada en Dima. En agosto hacemos un descanso y en septiembre volvemos a la carretera hasta finales de octubre.</p>
+            </div>
+            <div class="routes">
+                <a class="text-link" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing#gid=1946916584" target="_blank" rel="noopener">Rutas de los sábados y de reserva <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
+                <a class="text-link" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing#gid=1171925448" target="_blank" rel="noopener">Recorridos y horarios de los domingos <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
+                <a class="text-link" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing#gid=986675471" target="_blank" rel="noopener">Marchas y escapadas <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
+                <a class="text-link" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing#gid=1489897609" target="_blank" rel="noopener">Kilometraje de los socios <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
             </div>
         </section>
 
-        <section class="section club" id="reglamento">
-            <div class="container">
-                <p class="eyebrow">El club</p>
-                <h2>Rodar con Bidebieta</h2>
-                <div class="columns">
-                    <article>
-                        <h3>¿Puedo salir con el grupo?</h3>
-                        <p>Si aún no eres socio, puedes participar acompañado de un socio que se haga responsable. Recomendamos asociarse y contar con licencia federativa.</p>
-                        <p>La cuota anual se abona antes del 1 de marzo. Cuando representes al club, lleva la equipación oficial si la organización lo permite.</p>
-                    </article>
-                    <article>
-                        <h3>Concurso de kilómetros</h3>
-                        <p>Cada salida suma. Al terminar la temporada, el socio que más kilómetros haya acumulado en el concurso recibe un maillot distintivo.</p>
-                        <a class="text-link" href="https://docs.google.com/spreadsheets/d/1cZDh6pyO8aD9MxrAj59Hrqg9t9PWrKhr0yxRHOBwnAo/edit?usp=sharing#gid=1489897609" target="_blank" rel="noopener">Consultar kilometraje 2027 <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
-                    </article>
-                </div>
-                <details class="rules">
-                    <summary><strong>Ver reglamento interno completo</strong><svg class="icon" aria-hidden="true"><use href="/icons.svg#down"></use></svg></summary>
-                    <div class="reglamento-content">
-                        <h3>Artículo 1</h3>
-                        <p>Para poder participar en las actividades del Club Ciclista Bidebieta, es recomendable SER SOCIO y se recomienda la Licencia Federativa.</p>
-
-                        <h3>Artículo 2</h3>
-                        <p>Todo cicloturista deberá atenerse al CÓDIGO DE CIRCULACIÓN y a las indicaciones del jefe de ruta. El Club no se hará responsable de ninguna sanción o accidente.</p>
-
-                        <h3>Artículo 3</h3>
-                        <p>Los socios deberán satisfacer la cuota anual antes del 1 de marzo del año en curso.</p>
-
-                        <h3>Artículo 4</h3>
-                        <p>La junta directiva nombrará un 1º y 2º JEFES DE RUTA para cada salida, encargados de hacer cumplir el itinerario.</p>
-
-                        <h3>Artículo 5</h3>
-                        <p>Habrá una HOJA DE RUTA donde se apuntarán los participantes y las posibles incidencias.</p>
-
-                        <h3>Artículo 6</h3>
-                        <p>Personas ajenas al Club podrán participar acompañadas de un socio que se hará responsable, debiendo respetar las normas descritas en el artículo 2.</p>
-
-                        <h3>Artículo 7</h3>
-                        <p>La junta directiva se reserva el derecho de variar el recorrido de las marchas, fechas y horarios.</p>
-
-                        <h3>Artículo 8</h3>
-                        <p>Las marchas especiales se llevarán a cabo si el número de participantes es suficiente.</p>
-
-                        <h3>Artículo 9</h3>
-                        <p>En representación del Club se deberá vestir la equipación oficial, siempre que la organización del evento lo permita.</p>
-
-                        <h3>Artículo 10</h3>
-                        <p>El Club organiza un concurso de asistencia por kilometraje para todos los socios.</p>
-
-                        <h3>Artículo 11</h3>
-                        <p>La junta directiva tiene la facultad de derogar o ampliar artículos según sea necesario.</p>
-                    </div>
-                </details>
-            </div>
-        </section>
-
-        <section class="section" id="patrocinadores">
-            <div class="container partners">
+        <section class="club" id="club">
+            <div class="container section story">
+                <figure>
+                    <img src="/maillot.webp?v=2027" width="320" height="320" loading="lazy" alt="Maillot blanco, azul y negro del Bidebieta con cuello y puños rojos">
+                    <figcaption>Nuestro maillot de 2027</figcaption>
+                </figure>
                 <div>
-                    <h2>Patrocinador</h2>
-                    <p>Gracias por apoyar el ciclismo en Basauri.</p>
+                    <p class="eyebrow">El club</p>
+                    <h2>La parada de Dima</h2>
+                    <p>En el calendario verás Dima entre asteriscos. Es la señal de que ahí paramos a comer algo y a esperar a los que vienen detrás. Si le preguntas a José Luis Villa por el mejor pintxo de tortilla del mundo, te dirá que es el de esa parada.</p>
+                    <p>En 2019, José Luis y Josu Larragan contaron en Bidebieta cómo eran las salidas del club y por qué antes de arrancar nos preguntábamos si habíamos traído la Barik.</p>
+                    <a class="text-link" href="https://bidebieta.eus/noticias/basauri/2019/12/16/josu-larragan-entrevista-basauri-ciclistas-bidebieta/" target="_blank" rel="noopener">Leer la entrevista en Bidebieta <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a>
                 </div>
-                <a href="https://www.basauri.eus" target="_blank" rel="sponsored noopener">
-                    <img src="/basauri.png?v=2" alt="Ayuntamiento de Basauri" width="900" height="216" loading="lazy">
-                </a>
             </div>
+        </section>
+
+        <section class="container section" id="reglamento">
+            <h2>¿Vienes por primera vez?</h2>
+            <div class="columns">
+                <p>Si aún no eres socio, puedes salir con alguien del club que se haga responsable de ti. Te recomendamos hacerte socio y sacar la licencia federativa. La cuota anual se paga antes del 1 de marzo.</p>
+                <p>En cada salida apuntamos quién ha venido. Al final de la temporada sumamos los kilómetros del concurso y el socio que más haya hecho se lleva un maillot distintivo.</p>
+            </div>
+            <details class="rules">
+                <summary><strong>Ver reglamento interno completo</strong><svg class="icon" aria-hidden="true"><use href="/icons.svg#down"></use></svg></summary>
+                <div class="reglamento-content">
+                    <h3>Artículo 1</h3>
+                    <p>Para poder participar en las actividades del Club Ciclista Bidebieta, es recomendable SER SOCIO y se recomienda la Licencia Federativa.</p>
+
+                    <h3>Artículo 2</h3>
+                    <p>Todo cicloturista deberá atenerse al CÓDIGO DE CIRCULACIÓN y a las indicaciones del jefe de ruta. El Club no se hará responsable de ninguna sanción o accidente.</p>
+
+                    <h3>Artículo 3</h3>
+                    <p>Los socios deberán satisfacer la cuota anual antes del 1 de marzo del año en curso.</p>
+
+                    <h3>Artículo 4</h3>
+                    <p>La junta directiva nombrará un 1º y 2º JEFES DE RUTA para cada salida, encargados de hacer cumplir el itinerario.</p>
+
+                    <h3>Artículo 5</h3>
+                    <p>Habrá una HOJA DE RUTA donde se apuntarán los participantes y las posibles incidencias.</p>
+
+                    <h3>Artículo 6</h3>
+                    <p>Personas ajenas al Club podrán participar acompañadas de un socio que se hará responsable, debiendo respetar las normas descritas en el artículo 2.</p>
+
+                    <h3>Artículo 7</h3>
+                    <p>La junta directiva se reserva el derecho de variar el recorrido de las marchas, fechas y horarios.</p>
+
+                    <h3>Artículo 8</h3>
+                    <p>Las marchas especiales se llevarán a cabo si el número de participantes es suficiente.</p>
+
+                    <h3>Artículo 9</h3>
+                    <p>En representación del Club se deberá vestir la equipación oficial, siempre que la organización del evento lo permita.</p>
+
+                    <h3>Artículo 10</h3>
+                    <p>El Club organiza un concurso de asistencia por kilometraje para todos los socios.</p>
+
+                    <h3>Artículo 11</h3>
+                    <p>La junta directiva tiene la facultad de derogar o ampliar artículos según sea necesario.</p>
+                </div>
+            </details>
         </section>
 
         <section class="section contact" id="contacto">
@@ -278,14 +279,23 @@
                 <div>
                     <p class="eyebrow">Contacto</p>
                     <h2>Nos vemos en Urbi</h2>
-                    <p>¿Quieres conocer al Club Ciclista Bidebieta? Acércate al aparcamiento de Urbi, junto al paso a nivel de Basauri, antes de una salida.</p>
+                    <p>Si quieres conocernos, pásate un rato antes de la salida. Nos encontrarás en el aparcamiento, junto al paso a nivel.</p>
                 </div>
                 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=43.237895%2C-2.876323" target="_blank" rel="noopener">Cómo llegar <svg class="icon" aria-hidden="true"><use href="/icons.svg#pin"></use></svg></a>
             </div>
         </section>
     </main>
     <footer>
-        <div class="container">
+        <section class="sponsor" id="patrocinadores">
+            <div class="container partners">
+                <h2>Patrocinador</h2>
+                <a href="https://www.basauri.eus" target="_blank" rel="sponsored noopener">
+                    <img src="/basauri.png?v=2" alt="Ayuntamiento de Basauri" width="900" height="216" loading="lazy">
+                </a>
+            </div>
+        </section>
+
+        <div class="container credits">
             <p>&copy; 2027 Club Ciclista Bidebieta · Basauri, Bizkaia</p>
             <a href="#inicio">Volver arriba ↑</a>
         </div>

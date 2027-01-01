@@ -115,8 +115,10 @@ clubciclistabidebieta/
 ├── eu/index.html       # Portada en euskera
 ├── style.css           # Estilos
 ├── menu.js             # Navegación móvil
+├── salidas.js          # Próxima salida con fecha en Google Sheets
 ├── tiempo.js           # Previsión por horas de Open-Meteo para Urbi
-├── maillot.webp        # Maillot del club en la cabecera
+├── maillot.webp        # Equipación de la temporada
+├── bidebieta.jpg       # Foto del archivo del club para compartir
 ├── ciclismo-bizkaia.webp # Portada de escritorio
 ├── ciclismo-movil.webp # Portada móvil
 ├── 404.html           # Página de error
@@ -134,9 +136,15 @@ Castellano en `/` y euskera en `/eu/`. El selector enlaza a cada portada. Ambas 
 
 Para actualizar el contenido:
 1. Actualiza el contenido en `index.html` y su traducción en `eu/index.html`.
-2. Al abrir una temporada, revisa el año y los enlaces del calendario y del concurso de kilómetros en ambas portadas. Comprueba que los enlaces se puedan abrir sin iniciar sesión.
+2. Al abrir una temporada, revisa el año en `salidas.js` y los enlaces del calendario y del concurso de kilómetros en ambas portadas. Comprueba que los enlaces se puedan abrir sin iniciar sesión.
 3. Haz commit y push a GitHub
 4. Los cambios se reflejarán automáticamente en minutos
+
+## Próxima salida
+
+`salidas.js` toma el enlace de `#salidas` y consulta solo las columnas A a F de la pestaña de los domingos cada 15 minutos. Usa el número, fecha (7-feb), hora (9:00), kilómetros, desnivel en metros y recorrido. Los dobles asteriscos marcan el avituallamiento. Para una segunda salida el mismo día se pueden dejar vacías las dos primeras celdas.
+
+La selección se revisa cada minuto en hora de Basauri. Las rutas de los sábados sin fecha se consultan aparte. Si falla la consulta, queda disponible el enlace a la hoja.
 
 ## Contenido migrado
 
